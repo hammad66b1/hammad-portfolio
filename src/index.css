@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Swiss Modernism × Creative Editorial × Bento Palette */
+  --bg-ivory: #F7F5F0;
+  --bg-stone: #E8E5DE;
+  --bg-surface: #FFFFFF;
+  --ink-navy: #202A3A;
+  --ink-muted: #525D6E;
+  --ink-faint: #848E9C;
+  --border-rule: rgba(32, 42, 58, 0.09);
+  --border-strong: rgba(32, 42, 58, 0.16);
+  --periwinkle: #6479D8;
+  --periwinkle-deep: #4A5FBF;
+  --periwinkle-soft: rgba(100, 121, 216, 0.11);
+  --sage: #A5B9A5;
+  --sage-deep: #3F6D4E;
+  --sage-soft: rgba(165, 185, 165, 0.22);
+  --amber: #D9A978;
+  --amber-soft: rgba(217, 169, 120, 0.2);
+  --diff-del: rgba(214, 102, 92, 0.14);
+  --diff-add: rgba(100, 165, 125, 0.18);
+  --diff-del-ink: #A63A32;
+}
+
+.dark {
+  /* Refined Ink Navy Studio Mode */
+  --bg-ivory: #141A24;
+  --bg-stone: #1C2432;
+  --bg-surface: #1F2938;
+  --ink-navy: #F2F0EA;
+  --ink-muted: #AEB7C6;
+  --ink-faint: #758196;
+  --border-rule: rgba(242, 240, 234, 0.1);
+  --border-strong: rgba(242, 240, 234, 0.18);
+  --periwinkle: #8597E8;
+  --periwinkle-deep: #9BAAF0;
+  --periwinkle-soft: rgba(133, 151, 232, 0.18);
+  --sage: #9AB39A;
+  --sage-deep: #8FD1A6;
+  --sage-soft: rgba(154, 179, 154, 0.18);
+  --amber: #E2B88C;
+  --amber-soft: rgba(226, 184, 140, 0.16);
+  --diff-del: rgba(224, 110, 99, 0.22);
+  --diff-add: rgba(120, 196, 146, 0.22);
+  --diff-del-ink: #F39B93;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--ink-navy);
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-ivory);
+    color: var(--ink-navy);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--periwinkle);
+    color: #FFFFFF;
+  }
+}
+
+/* Clean subtle minimal coder dot-grid backdrop */
+.coder-grid {
+  background-image: radial-gradient(rgba(32, 42, 58, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .coder-grid {
+  background-image: radial-gradient(rgba(242, 240, 234, 0.08) 1px, transparent 1px);
+}
+
+/* Clean subtle structural hairline utilities */
+.rule-t { border-top: 1px solid var(--border-rule); }
+.rule-b { border-bottom: 1px solid var(--border-rule); }
+.rule-l { border-left: 1px solid var(--border-rule); }
+.rule-r { border-right: 1px solid var(--border-rule); }
+.rule-all { border: 1px solid var(--border-rule); }
+
+/* Tactile Swiss Bento surface */
+.bento-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-rule);
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 36px -22px rgba(32, 42, 58, 0.14);
+}
+
+.dark .bento-surface {
+  box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle section eyebrow pill */
+.eyebrow-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--periwinkle);
+}
+
+/* Seamless editorial portrait & sculpture blending */
+.blend-ivory {
+  mix-blend-mode: multiply;
+}
+
+.dark .blend-ivory {
+  mix-blend-mode: normal;
+}
+
+/* Smooth animated underline link */
+.studio-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.studio-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--periwinkle);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Subtle ambient marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Refined minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(32, 42, 58, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--periwinkle);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(242, 240, 234, 0.18);
+}
+
+/* Print optimization for Resume page */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #202A3A !important;
+  }
+  .bento-surface {
+    box-shadow: none !important;
+    border-color: #E2E0DA !important;
+  }
+}
